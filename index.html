@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouReality+ | 「以投代廣」廣告價值試算</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .accent-text {
+            color: #D97706; /* amber-600 */
+        }
+        /* Custom focus styles for better visibility on light theme */
+        select:focus, input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.4); /* amber-500 with opacity */
+            border-color: #F59E0B; /* amber-500 */
+        }
+        /* Toggle Switch Styles */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #F59E0B; /* amber-500 */
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-white/80 backdrop-blur-sm sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-gray-900">
+                YouReality+ <span class="accent-text">價值試算器</span>
+            </h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Section 1: Interactive Calculator -->
+        <section id="calculator" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-900">預估您的「以投代廣」廣告價值</h2>
+            <p class="text-center text-gray-600 mb-8">選擇合作方案與預估觀看量，立即試算您的廣告成本。</p>
+            
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                    <!-- Input Controls -->
+                    <div class="space-y-6 lg:col-span-2">
+                        <div>
+                            <label for="plan-select" class="block mb-2 font-medium text-gray-700">1. 選擇合作方案</label>
+                            <select id="plan-select" class="w-full bg-gray-50 border border-gray-300 rounded-lg p-3 text-gray-900 transition focus:border-amber-500 focus:ring-2 focus:ring-amber-200">
+                                <option value="0.8">方案 A：品牌首席整合 (0.8 Y Points/次觀看)</option>
+                                <option value="0.5" selected>方案 B：內容深度置入 (0.5 Y Points/次觀看)</option>
+                                <option value="0.3">方案 C：中插口播廣告 (0.3 Y Points/次觀看)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="guest-select" class="block mb-2 font-medium text-gray-700">2. 選擇預估觀看量級距</label>
+                            <select id="guest-select" class="w-full bg-gray-50 border border-gray-300 rounded-lg p-3 text-gray-900 transition focus:border-amber-500 focus:ring-2 focus:ring-amber-200">
+                                <option value="100000">意見領袖 / 名氣網紅 (約 10 萬觀看)</option>
+                                <option value="300000" selected>知名藝人 / 流量網紅 (約 30 萬觀看)</option>
+                                <option value="500000">國際名人 / 頂流網紅 (約 50 萬觀看)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="flex items-center justify-between font-medium text-gray-700">
+                                <span>3. 開啟第一批投資人 30% 優惠</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="discount-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Result Display -->
+                    <div id="result-container" class="lg:col-span-3 grid grid-cols-1 gap-6">
+                        <div id="original-cost-container" class="bg-gray-50 p-6 rounded-lg text-center border border-gray-200">
+                            <p class="text-lg text-gray-600 mb-2">預估總成本</p>
+                            <p id="result-original-cost" class="text-3xl font-bold text-gray-400 line-through">150,000</p>
+                        </div>
+                        <div id="discounted-cost-container" class="bg-amber-50 p-6 rounded-lg text-center border-2 border-amber-500">
+                            <p id="final-cost-title" class="text-lg accent-text font-semibold mb-2">第一批投資人優惠價</p>
+                            <p id="result-final-cost" class="text-5xl font-bold accent-text">105,000</p>
+                            <p class="text-sm text-gray-500 mt-2">Y Points / TWD</p>
+                        </div>
+                    </div>
+                </div>
+                 <p class="text-xs text-gray-500 mt-6 text-center">* 此為依據《我們回家吧》過往數據模型之預估值，實際成本以最終成效核算，未達標將退還點數。</p>
+            </div>
+        </section>
+
+        <!-- Section 2: The YouReality+ Advantage -->
+        <section id="advantage" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-900">內容置入的痛點，我們都懂</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Advantage Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-amber-100 p-3 rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-text"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="m15 5 3 3"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">高成本，高風險</h3>
+                    </div>
+                    <p class="mt-4 text-gray-600">傳統合作模式費用高昂，溝通成本巨大，且曝光成效難以預測。</p>
+                </div>
+                <!-- Advantage Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                     <div class="flex items-center gap-4">
+                        <div class="bg-amber-100 p-3 rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-text"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">明星合作門檻高</h3>
+                    </div>
+                    <p class="mt-4 text-gray-600">想與知名藝人、高質感內容同框，往往需要龐大的預算與複雜的流程。</p>
+                </div>
+                <!-- Advantage Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                     <div class="flex items-center gap-4">
+                        <div class="bg-amber-100 p-3 rounded-full">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-text"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">被動等待，機會錯失</h3>
+                    </div>
+                    <p class="mt-4 text-gray-600">品牌只能被動等待合作機會，難以配合自身行銷檔期主動出擊。</p>
+                </div>
+            </div>
+            
+            <div class="text-center my-12">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-text mx-auto animate-bounce"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </div>
+
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-900">YouReality+ 提供全新的解決方案</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Solution Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-amber-500">
+                    <h3 class="text-lg font-bold accent-text">低成本，成效保證</h3>
+                    <p class="mt-2 text-gray-600">以「點數」取代現金，大幅降低合作門檻。我們承諾成效，未達預期曝光則退還點數，讓您的投資零風險，每一分錢都花在刀口上。</p>
+                </div>
+                <!-- Solution Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-amber-500">
+                    <h3 class="text-lg font-bold accent-text">輕鬆與明星、頂級內容同框</h3>
+                    <p class="mt-2 text-gray-600">透過我們的內容生態系，您的品牌能以極具效益的方式，與高質感、高信任度的影音內容及知名藝人合作，迅速提升品牌價值。</p>
+                </div>
+                <!-- Solution Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-amber-500">
+                    <h3 class="text-lg font-bold accent-text">主動提案，精準打擊</h3>
+                    <p class="mt-2 text-gray-600">成為我們的合作夥伴後，您將能主動收到我們針對您品牌屬性與行銷檔期的內容提案，並獲得完整的成效追蹤報告，讓行銷更主動、更精準。</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section 3: How Y POINTS Work -->
+        <section id="how-it-works" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 flex items-center justify-center gap-3 text-gray-900">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-text"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"></path></svg>
+                Y POINTS 運作模式
+            </h2>
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">1. 點數價值透明</h3>
+                        <p class="text-gray-600">核心概念非常簡單：<strong class="text-gray-900">1 Y POINT = 1 TWD</strong>。您的每一分投資，都將明確轉換為可執行的行銷資產。</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">2. 成效保證與點數退還</h3>
+                        <p class="text-gray-600">合作將設定<strong class="text-gray-900">「預期觀看量」</strong>作為成效目標。專案結束後，若未達標，我們將<strong class="accent-text">按比例退還未消耗的點數</strong>至您的帳戶。</p>
+                    </div>
+                </div>
+                <div class="mt-8 border-t border-amber-500/30 pt-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">為什麼選擇 YouReality+？</h3>
+                    <p class="text-gray-600">除了投資額可以全額轉化成廣告額度外，你還可以用更低的成本，與高質感、高信任度的影音內容合作，追蹤成效，甚至是提出客製化需求，讓團隊協助你完成理想中的品牌置入方案，並也可以將之視為常規的廣告投放選擇，或是把 Y POINT 交易給有需要的他人。更重要的是，這有別於一般的廣告置入，更會是未來創作者最棒的加速器，獲得創作者們深深的感謝，推動更多好看的內容誕生。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Deduction Plans -->
+        <section id="plans" class="mb-16">
+             <h2 class="text-3xl font-bold text-center mb-8 flex items-center justify-center gap-3 text-gray-900">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-text"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                合作方案與附加資產
+            </h2>
+            <div class="overflow-x-auto bg-white rounded-xl shadow-lg border border-gray-200">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-4 md:p-6 text-sm md:text-base font-semibold text-gray-600">置入類型</th>
+                            <th class="p-4 md:p-6 text-sm md:text-base font-semibold text-gray-600">授權範圍</th>
+                            <th class="p-4 md:p-6 text-sm md:text-base font-semibold text-gray-600 text-center">品牌單次觀看成本</th>
+                            <th class="p-4 md:p-6 text-sm md:text-base font-semibold text-gray-600">附加社群資產</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="p-4 md:p-6 font-bold accent-text">方案 A：品牌首席整合</td>
+                            <td class="p-4 md:p-6 text-sm">1. 節目聯合冠名<br>2. 深度內容情境置入<br>3. <strong class="text-gray-900">免費授權投廣 1 季</strong>：影音、平面廣告素材</td>
+                            <td class="p-4 md:p-6 text-center font-bold text-lg">0.8 Y Points</td>
+                            <td class="p-4 md:p-6 text-sm">1. IG/FB 合作貼文 x 2<br>2. 社群短影音 x 1<br>3. 授權用平面素材 10 張</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 md:p-6 font-bold accent-text">方案 B：內容深度置入</td>
+                            <td class="p-4 md:p-6 text-sm">1. 節目內容情境置入<br>2. <strong class="text-gray-900">免費授權投廣 1 個月</strong>：影音、平面廣告素材</td>
+                            <td class="p-4 md:p-6 text-center font-bold text-lg">0.5 Y Points</td>
+                            <td class="p-4 md:p-6 text-sm">1. IG/FB 合作貼文 x 1<br>2. 社群短影音 x 1<br>3. 授權用平面素材 5 張</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 md:p-6 font-bold accent-text">方案 C：中插口播廣告</td>
+                            <td class="p-4 md:p-6 text-sm">1. 節目中段主持人口播品牌訊息<br>2. 資訊框放置品牌連結</td>
+                            <td class="p-4 md:p-6 text-center font-bold text-lg">0.3 Y Points</td>
+                            <td class="p-4 md:p-6 text-sm">1. IG 限時動態 x 2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-16 border-t border-gray-200">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+            <p>&copy; 2025 YouReality+. All Rights Reserved.</p>
+            <p class="text-sm mt-2">將投資轉化為靈活、透明且高效的行銷資產。</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Interactive Calculator Logic ---
+        const planSelect = document.getElementById('plan-select');
+        const guestSelect = document.getElementById('guest-select');
+        const discountToggle = document.getElementById('discount-toggle');
+        const originalCostContainer = document.getElementById('original-cost-container');
+        const originalCostEl = document.getElementById('result-original-cost');
+        const discountedCostContainer = document.getElementById('discounted-cost-container');
+        const finalCostEl = document.getElementById('result-final-cost');
+        const finalCostTitle = document.getElementById('final-cost-title');
+
+        function updateCalculator() {
+            const costPerView = parseFloat(planSelect.value);
+            const estimatedViews = parseFloat(guestSelect.value);
+            const isDiscounted = discountToggle.checked;
+
+            const originalCost = costPerView * estimatedViews;
+            
+            if (isDiscounted) {
+                const discountedCost = originalCost * 0.7; // 30% discount
+                
+                // Show both original and discounted prices
+                originalCostContainer.style.display = 'block';
+                originalCostEl.textContent = originalCost.toLocaleString('en-US');
+                
+                finalCostTitle.textContent = '第一批投資人優惠價';
+                finalCostEl.textContent = discountedCost.toLocaleString('en-US');
+
+            } else {
+                // Show only the final price, which is the original cost
+                originalCostContainer.style.display = 'none';
+                
+                finalCostTitle.textContent = '預估總成本';
+                finalCostEl.textContent = originalCost.toLocaleString('en-US');
+            }
+        }
+
+        // Add event listeners
+        planSelect.addEventListener('change', updateCalculator);
+        guestSelect.addEventListener('change', updateCalculator);
+        discountToggle.addEventListener('change', updateCalculator);
+
+        // Initial calculation on page load
+        document.addEventListener('DOMContentLoaded', updateCalculator);
+    </script>
+
+</body>
+</html>
